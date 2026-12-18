@@ -1,0 +1,34 @@
+import type { Server } from 'socket.io';
+import { RoomManager } from '../managers/RoomManager';
+import { ClientToServerEvents, ServerToClientEvents, SocketData } from '../models/types';
+type TypedIO = Server<ClientToServerEvents, ServerToClientEvents, Record<string, never>, SocketData>;
+export declare class SocketHandler {
+    private readonly io;
+    private readonly roomManager;
+    constructor(io: TypedIO, roomManager: RoomManager);
+    register(): void;
+    private bindSocketEvents;
+    private respond;
+    private sanitizeUsername;
+    private createSystemMessage;
+    private emitSystemMessage;
+    private getAuthorizedMember;
+    private cleanupExistingMembership;
+    private handleCreateRoom;
+    private handleJoinRoom;
+    private handleLeaveRoom;
+    private handleSyncRequest;
+    private handleUpdateSettings;
+    private handlePlaybackChange;
+    private handleSeek;
+    private handleChangeVideo;
+    private handleChatSend;
+    private handleReactionSend;
+    private handleAssignRole;
+    private handleTransferHost;
+    private handleKickParticipant;
+    private handleRequestControl;
+    private handleResolveRequest;
+    private handleDisconnect;
+}
+export {};
