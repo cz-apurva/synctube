@@ -86,7 +86,7 @@ Deploy `youtube-watch-party/frontend` as a static Vite SPA (`vercel.json` handle
 - **Build Command**: `npm run build`
 - **Output Directory**: `dist`
 - **Environment Variables**:
-  - `VITE_API_URL=https://<your-backend-service-url>`
+  - `VITE_API_URL=https://synctube-backend-swrt.onrender.com`
 
 ## Scripts
 
