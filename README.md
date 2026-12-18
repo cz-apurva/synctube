@@ -2,6 +2,8 @@
 
 A full-stack, real-time **YouTube Watch Party** application built with React, TypeScript, Vite, Tailwind CSS, Express, and Socket.IO.
 
+**Live Client:** https://synctube-five.vercel.app/
+
 ## Features
 
 - **Real-Time Synchronized Playback**: Play, pause, seek, and switch YouTube videos across all participants using the official **YouTube IFrame Player API**.
@@ -13,7 +15,7 @@ A full-stack, real-time **YouTube Watch Party** application built with React, Ty
   - **Participant**: Playback control, change video, live chat, emoji reactions.
   - **Viewer**: Watch-only playback (interaction-locked), live chat, emoji reactions, and ability to request playback control.
 - **Waiting Room & Control Approval**: Optional host join approval (`requireJoinApproval`) and viewer-to-participant control requests (`ApprovalRequestsPanel`).
-- **Live Chat, Floating Reactions & Share Modal**: Real-time chat with system events, animated floating emoji reactions (`ReactionsOverlay`), and invite link/code sharing (`ShareModal`).
+- **Live Chat, Floating Reactions & Share Modal**: Real-time chat with system events, animated floating emoji reactions (`ReactionsOverlay`), recent room history (`localStorage`), keyboard shortcuts (`Space` play/pause, `M` mute, `Esc` close menus), and invite link/code sharing (`ShareModal`).
 
 ## Project Structure
 
@@ -32,7 +34,7 @@ youtube-watch-party/
 │   └── tsconfig.json
 ├── frontend/
 │   ├── src/
-│   │   ├── components/    # YouTubePlayer.tsx, ControlsBar.tsx, ParticipantList.tsx, ApprovalRequestsPanel.tsx, ChatPanel.tsx, ReactionsOverlay.tsx, ShareModal.tsx
+│   │   ├── components/    # YouTubePlayer.tsx, ControlsBar.tsx, ParticipantList.tsx, ApprovalRequestsPanel.tsx, ChatPanel.tsx, ReactionsOverlay.tsx, ShareModal.tsx, RoleBadge.tsx, SyncTubeLogo.tsx
 │   │   ├── pages/         # HomePage.tsx, RoomPage.tsx
 │   │   ├── hooks/         # useSocket.ts
 │   │   ├── types/         # index.ts
@@ -41,11 +43,12 @@ youtube-watch-party/
 │   │   └── main.tsx
 │   ├── package.json
 │   ├── vite.config.ts
+│   ├── vercel.json
 │   └── .env.example
 └── README.md
 ```
 
-## Getting Started
+## Getting Started (Local Development)
 
 ### 1. Start the Backend
 
@@ -67,6 +70,24 @@ npm run dev
 
 Open `http://localhost:5173` in your browser. Vite proxies `/api` and `/socket.io` requests to `http://localhost:4000` automatically (or set `VITE_API_URL` in `.env`).
 
+## Deployment
+
+### Backend (Render / Railway / Fly.io)
+Deploy `youtube-watch-party/backend` as a persistent Node.js web service (WebSockets and in-memory room state require a long-running process):
+- **Root Directory**: `youtube-watch-party/backend`
+- **Build Command**: `npm install && npm run build`
+- **Start Command**: `npm start`
+- **Environment Variables**:
+  - `CORS_ORIGIN=https://synctube-five.vercel.app`
+
+### Frontend (Vercel)
+Deploy `youtube-watch-party/frontend` as a static Vite SPA (`vercel.json` handles `/room/:roomId` rewrites to `/index.html`):
+- **Root Directory**: `youtube-watch-party/frontend`
+- **Build Command**: `npm run build`
+- **Output Directory**: `dist`
+- **Environment Variables**:
+  - `VITE_API_URL=https://<your-backend-service-url>`
+
 ## Scripts
 
 - **Backend**:
@@ -78,6 +99,7 @@ Open `http://localhost:5173` in your browser. Vite proxies `/api` and `/socket.i
   - `npm run dev` — Start Vite dev server
   - `npm run typecheck` — Run `tsc -b --noEmit`
   - `npm run build` — Typecheck and bundle production assets to `dist/`
+  - `npm run preview` — Preview the production `dist/` bundle locally
 
 ## REST Endpoints
 
