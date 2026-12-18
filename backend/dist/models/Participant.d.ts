@@ -1,4 +1,4 @@
-import { ParticipantDTO, Role } from './types';
+import { ParticipantDTO, Role } from './types.js';
 export declare class Participant {
     readonly id: string;
     socketId: string;

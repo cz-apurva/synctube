@@ -1,6 +1,6 @@
-import { Participant } from '../models/Participant';
-import { Room } from '../models/Room';
-import { ApprovalRequestDTO, RoomSettings, RoomSummaryDTO } from '../models/types';
+import { Participant } from '../models/Participant.js';
+import { Room } from '../models/Room.js';
+import { ApprovalRequestDTO, RoomSettings, RoomSummaryDTO } from '../models/types.js';
 /**
  * Repository abstraction so the in-memory Map store can be swapped
  * for Redis/PostgreSQL persistence with minimal changes.

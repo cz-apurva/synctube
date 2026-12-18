@@ -1,6 +1,6 @@
 import type { Server } from 'socket.io';
-import { RoomManager } from '../managers/RoomManager';
-import { ClientToServerEvents, ServerToClientEvents, SocketData } from '../models/types';
+import { RoomManager } from '../managers/RoomManager.js';
+import { ClientToServerEvents, ServerToClientEvents, SocketData } from '../models/types.js';
 type TypedIO = Server<ClientToServerEvents, ServerToClientEvents, Record<string, never>, SocketData>;
 export declare class SocketHandler {
     private readonly io;

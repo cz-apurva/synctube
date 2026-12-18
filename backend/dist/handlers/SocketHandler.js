@@ -1,9 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.SocketHandler = void 0;
-const Participant_1 = require("../models/Participant");
-const idGenerator_1 = require("../utils/idGenerator");
-const youtube_1 = require("../utils/youtube");
+const Participant_js_1 = require("../models/Participant.js");
+const idGenerator_js_1 = require("../utils/idGenerator.js");
+const youtube_js_1 = require("../utils/youtube.js");
 const ALLOWED_REACTIONS = new Set(['🔥', '😂', '❤️', '👏', '😮', '🎉', '👍', '🍿']);
 class SocketHandler {
     io;
@@ -49,7 +49,7 @@ class SocketHandler {
     }
     createSystemMessage(text) {
         return {
-            id: (0, idGenerator_1.generateId)('msg'),
+            id: (0, idGenerator_js_1.generateId)('msg'),
             senderId: 'system',
             senderName: 'System',
             senderRole: 'system',
@@ -103,7 +103,7 @@ class SocketHandler {
             this.respond(callback, socket, { ok: false, error: 'Please enter a valid display name.' });
             return;
         }
-        const videoId = (0, youtube_1.extractYouTubeVideoId)(payload?.videoUrlOrId ?? '');
+        const videoId = (0, youtube_js_1.extractYouTubeVideoId)(payload?.videoUrlOrId ?? '');
         if (!videoId) {
             this.respond(callback, socket, {
                 ok: false,
@@ -284,7 +284,7 @@ class SocketHandler {
             });
             return;
         }
-        const videoId = (0, youtube_1.extractYouTubeVideoId)(payload?.videoUrlOrId ?? '');
+        const videoId = (0, youtube_js_1.extractYouTubeVideoId)(payload?.videoUrlOrId ?? '');
         if (!videoId) {
             this.respond(callback, socket, {
                 ok: false,
@@ -321,7 +321,7 @@ class SocketHandler {
             return;
         }
         const message = auth.room.addChatMessage({
-            id: (0, idGenerator_1.generateId)('msg'),
+            id: (0, idGenerator_js_1.generateId)('msg'),
             senderId: auth.participant.id,
             senderName: auth.participant.username,
             senderRole: auth.participant.role,
@@ -343,7 +343,7 @@ class SocketHandler {
             return;
         }
         const reaction = {
-            id: (0, idGenerator_1.generateId)('rxn'),
+            id: (0, idGenerator_js_1.generateId)('rxn'),
             emoji,
             senderId: auth.participant.id,
             senderName: auth.participant.username,
@@ -444,7 +444,7 @@ class SocketHandler {
             return;
         }
         const request = {
-            id: (0, idGenerator_1.generateId)('req'),
+            id: (0, idGenerator_js_1.generateId)('req'),
             participantId: auth.participant.id,
             socketId: auth.participant.socketId,
             username: auth.participant.username,
@@ -480,7 +480,7 @@ class SocketHandler {
         if (request.type === 'join') {
             const requesterSocket = this.io.sockets.sockets.get(request.socketId);
             if (payload.approved && requesterSocket) {
-                const joinedParticipant = new Participant_1.Participant({
+                const joinedParticipant = new Participant_js_1.Participant({
                     id: request.participantId,
                     socketId: request.socketId,
                     username: request.username,

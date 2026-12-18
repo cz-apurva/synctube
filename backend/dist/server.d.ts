@@ -1,8 +1,8 @@
 import http from 'node:http';
 import express from 'express';
 import { Server } from 'socket.io';
-import { RoomManager } from './managers/RoomManager';
-import { ClientToServerEvents, ServerToClientEvents, SocketData } from './models/types';
+import { RoomManager } from './managers/RoomManager.js';
+import { ClientToServerEvents, ServerToClientEvents, SocketData } from './models/types.js';
 export interface WatchPartyServer {
     app: express.Express;
     httpServer: http.Server;

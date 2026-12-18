@@ -2,13 +2,13 @@ import http from 'node:http';
 import cors from 'cors';
 import express from 'express';
 import { Server } from 'socket.io';
-import { SocketHandler } from './handlers/SocketHandler';
-import { RoomManager } from './managers/RoomManager';
+import { SocketHandler } from './handlers/SocketHandler.js';
+import { RoomManager } from './managers/RoomManager.js';
 import {
   ClientToServerEvents,
   ServerToClientEvents,
   SocketData,
-} from './models/types';
+} from './models/types.js';
 
 export interface WatchPartyServer {
   app: express.Express;

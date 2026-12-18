@@ -1,7 +1,7 @@
 import type { Server, Socket } from 'socket.io';
-import { RoomManager } from '../managers/RoomManager';
-import { Participant } from '../models/Participant';
-import { Room } from '../models/Room';
+import { RoomManager } from '../managers/RoomManager.js';
+import { Participant } from '../models/Participant.js';
+import { Room } from '../models/Room.js';
 import {
   ActionResponse,
   ApprovalRequestDTO,
@@ -10,9 +10,9 @@ import {
   ReactionDTO,
   ServerToClientEvents,
   SocketData,
-} from '../models/types';
-import { generateId } from '../utils/idGenerator';
-import { extractYouTubeVideoId } from '../utils/youtube';
+} from '../models/types.js';
+import { generateId } from '../utils/idGenerator.js';
+import { extractYouTubeVideoId } from '../utils/youtube.js';
 
 type TypedIO = Server<ClientToServerEvents, ServerToClientEvents, Record<string, never>, SocketData>;
 type TypedSocket = Socket<ClientToServerEvents, ServerToClientEvents, Record<string, never>, SocketData>;

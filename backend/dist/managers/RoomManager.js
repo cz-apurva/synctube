@@ -1,9 +1,9 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.RoomManager = exports.InMemoryRoomRepository = void 0;
-const Participant_1 = require("../models/Participant");
-const Room_1 = require("../models/Room");
-const idGenerator_1 = require("../utils/idGenerator");
+const Participant_js_1 = require("../models/Participant.js");
+const Room_js_1 = require("../models/Room.js");
+const idGenerator_js_1 = require("../utils/idGenerator.js");
 class InMemoryRoomRepository {
     store = new Map();
     get(roomId) {
@@ -29,18 +29,18 @@ class RoomManager {
         this.repository = repository;
     }
     createRoom(params) {
-        let roomId = (0, idGenerator_1.generateRoomId)();
+        let roomId = (0, idGenerator_js_1.generateRoomId)();
         while (this.repository.get(roomId)) {
-            roomId = (0, idGenerator_1.generateRoomId)();
+            roomId = (0, idGenerator_js_1.generateRoomId)();
         }
-        const room = new Room_1.Room({
+        const room = new Room_js_1.Room({
             roomId,
             videoId: params.videoId,
             title: params.title,
             settings: params.settings,
         });
-        const host = new Participant_1.Participant({
-            id: (0, idGenerator_1.generateId)('usr'),
+        const host = new Participant_js_1.Participant({
+            id: (0, idGenerator_js_1.generateId)('usr'),
             socketId: params.hostSocketId,
             username: params.hostUsername,
             role: 'host',
@@ -66,9 +66,9 @@ class RoomManager {
             }
         }
         if (room.settings.requireJoinApproval && room.participants.size > 0) {
-            const participantId = params.participantId || (0, idGenerator_1.generateId)('usr');
+            const participantId = params.participantId || (0, idGenerator_js_1.generateId)('usr');
             const request = {
-                id: (0, idGenerator_1.generateId)('req'),
+                id: (0, idGenerator_js_1.generateId)('req'),
                 participantId,
                 socketId: params.socketId,
                 username: params.username,
@@ -79,8 +79,8 @@ class RoomManager {
             return { ok: true, status: 'pending', room, request };
         }
         const assignedRole = room.participants.size === 0 ? 'host' : room.settings.defaultJoinRole;
-        const participant = new Participant_1.Participant({
-            id: (0, idGenerator_1.generateId)('usr'),
+        const participant = new Participant_js_1.Participant({
+            id: (0, idGenerator_js_1.generateId)('usr'),
             socketId: params.socketId,
             username: params.username,
             role: assignedRole,

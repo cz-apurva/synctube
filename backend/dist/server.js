@@ -8,8 +8,8 @@ const node_http_1 = __importDefault(require("node:http"));
 const cors_1 = __importDefault(require("cors"));
 const express_1 = __importDefault(require("express"));
 const socket_io_1 = require("socket.io");
-const SocketHandler_1 = require("./handlers/SocketHandler");
-const RoomManager_1 = require("./managers/RoomManager");
+const SocketHandler_js_1 = require("./handlers/SocketHandler.js");
+const RoomManager_js_1 = require("./managers/RoomManager.js");
 function createWatchPartyServer(allowedOrigin) {
     const app = (0, express_1.default)();
     const corsOrigin = allowedOrigin ?? (process.env.CORS_ORIGIN ? process.env.CORS_ORIGIN.split(',') : '*');
@@ -18,7 +18,7 @@ function createWatchPartyServer(allowedOrigin) {
         methods: ['GET', 'POST'],
     }));
     app.use(express_1.default.json());
-    const roomManager = new RoomManager_1.RoomManager();
+    const roomManager = new RoomManager_js_1.RoomManager();
     app.get('/api/health', (_req, res) => {
         res.json({
             status: 'ok',
@@ -42,7 +42,7 @@ function createWatchPartyServer(allowedOrigin) {
             methods: ['GET', 'POST'],
         },
     });
-    const socketHandler = new SocketHandler_1.SocketHandler(io, roomManager);
+    const socketHandler = new SocketHandler_js_1.SocketHandler(io, roomManager);
     socketHandler.register();
     return { app, httpServer, io, roomManager };
 }

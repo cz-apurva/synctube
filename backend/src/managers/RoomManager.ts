@@ -1,7 +1,7 @@
-import { Participant } from '../models/Participant';
-import { Room } from '../models/Room';
-import { ApprovalRequestDTO, RoomSettings, RoomSummaryDTO } from '../models/types';
-import { generateId, generateRoomId } from '../utils/idGenerator';
+import { Participant } from '../models/Participant.js';
+import { Room } from '../models/Room.js';
+import { ApprovalRequestDTO, RoomSettings, RoomSummaryDTO } from '../models/types.js';
+import { generateId, generateRoomId } from '../utils/idGenerator.js';
 
 /**
  * Repository abstraction so the in-memory Map store can be swapped

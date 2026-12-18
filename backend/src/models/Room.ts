@@ -1,5 +1,5 @@
 import type { Server } from 'socket.io';
-import { Participant } from './Participant';
+import { Participant } from './Participant.js';
 import {
   ApprovalRequestDTO,
   ApprovalRequestType,
@@ -14,7 +14,7 @@ import {
   ServerToClientEvents,
   SocketData,
   VideoSyncState,
-} from './types';
+} from './types.js';
 
 const ROLE_PRIORITY: Record<Role, number> = {
   host: 0,

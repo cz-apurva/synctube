@@ -1,6 +1,6 @@
 import type { Server } from 'socket.io';
-import { Participant } from './Participant';
-import { ApprovalRequestDTO, ApprovalRequestType, ChatMessageDTO, ClientToServerEvents, ParticipantDTO, PlayState, Role, RoomSettings, RoomStateDTO, RoomSummaryDTO, ServerToClientEvents, SocketData, VideoSyncState } from './types';
+import { Participant } from './Participant.js';
+import { ApprovalRequestDTO, ApprovalRequestType, ChatMessageDTO, ClientToServerEvents, ParticipantDTO, PlayState, Role, RoomSettings, RoomStateDTO, RoomSummaryDTO, ServerToClientEvents, SocketData, VideoSyncState } from './types.js';
 export declare class Room {
     readonly roomId: string;
     title: string;
