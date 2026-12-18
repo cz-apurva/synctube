@@ -1,6 +1,6 @@
 import http from 'node:http';
 import cors from 'cors';
-import express from 'express';
+import express, { Request, Response } from 'express';
 import { Server } from 'socket.io';
 import { SocketHandler } from './handlers/SocketHandler.js';
 import { RoomManager } from './managers/RoomManager.js';
@@ -32,7 +32,7 @@ export function createWatchPartyServer(allowedOrigin?: string | string[]): Watch
 
   const roomManager = new RoomManager();
 
-  app.get('/api/health', (_req, res) => {
+  app.get('/api/health', (_req: Request, res: Response) => {
     res.json({
       status: 'ok',
       uptimeSeconds: Math.floor(process.uptime()),
@@ -41,7 +41,7 @@ export function createWatchPartyServer(allowedOrigin?: string | string[]): Watch
     });
   });
 
-  app.get('/api/rooms/:roomId', (req, res) => {
+  app.get('/api/rooms/:roomId', (req: Request, res: Response) => {
     const room = roomManager.getRoom(req.params.roomId);
     if (!room) {
       res.status(404).json({ error: 'Room not found' });
